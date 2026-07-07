@@ -248,6 +248,181 @@
             color: #333;
         }
 
+        /* 메신저 앱 화면 (다크모드 적용) */
+        #messenger-screen {
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+
+        .chat-list-header {
+            background-color: #1e1e1e;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+            font-size: 18px;
+            border-bottom: 1px solid #333;
+            color: #ffffff;
+        }
+
+        .chat-list {
+            padding: 0;
+            margin: 0;
+            list-style: none;
+            flex: 1;
+            overflow-y: auto;
+            background-color: #121212;
+        }
+
+        .chat-room {
+            display: flex;
+            padding: 15px 20px;
+            border-bottom: 1px solid #2a2a2a;
+            cursor: pointer;
+            align-items: center;
+        }
+        
+        .chat-room:hover {
+            background-color: #1e1e1e;
+        }
+
+        .profile-pic {
+            width: 45px;
+            height: 45px;
+            border-radius: 18px;
+            background-color: #ccc;
+            margin-right: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            color: white;
+        }
+        
+        .profile-pic.yoon { background-color: #7f8c8d; }
+        .profile-pic.kim { background-color: #f39c12; }
+
+        .chat-info {
+            flex: 1;
+        }
+
+        .chat-name {
+            font-weight: bold;
+            font-size: 15px;
+            margin-bottom: 3px;
+            color: #ffffff;
+        }
+
+        .chat-preview {
+            font-size: 13px;
+            color: #a0a0a0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 200px;
+        }
+        
+        .chat-time-list {
+            font-size: 11px;
+            color: #777;
+        }
+
+        /* 채팅방 내부 화면 (다크모드) */
+        .chat-room-screen {
+            background-color: #0d1117;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-room-header {
+            background-color: #1e1e1e;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+            font-size: 18px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+            z-index: 10;
+            color: #ffffff;
+            border-bottom: 1px solid #333;
+        }
+        
+        .chat-room-header .back-btn, .chat-list-header .back-btn {
+            color: #ffffff;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .msg-bubble {
+            max-width: 75%;
+            padding: 10px 14px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            line-height: 1.4;
+            position: relative;
+            word-break: keep-all;
+        }
+
+        .msg-received {
+            background-color: #2c2c2c;
+            color: #ffffff;
+            align-self: flex-start;
+            border-top-left-radius: 4px;
+        }
+
+        .msg-sent {
+            background-color: #ffeb33;
+            color: #000000;
+            align-self: flex-end;
+            border-top-right-radius: 4px;
+        }
+
+        .msg-time {
+            font-size: 10px;
+            color: #888;
+            margin-top: 5px;
+        }
+        
+        .msg-sent .msg-time { text-align: right; color: #888; }
+        .msg-received .msg-time { text-align: left; }
+
+        .chat-input-area {
+            background-color: #1e1e1e;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            border-top: 1px solid #333;
+        }
+
+        .chat-input {
+            flex: 1;
+            background-color: #2c2c2c;
+            color: #ffffff;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 15px;
+            font-size: 14px;
+            outline: none;
+        }
+        
+        .chat-input::placeholder {
+            color: #888;
+        }
+
+        .send-btn {
+            margin-left: 10px;
+            color: #ffeb33;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
         .app-header {
             background-color: white;
             padding: 15px 20px;
@@ -364,6 +539,19 @@
         .memo-text {
             white-space: pre-line;
             color: #2c3e50;
+        }
+        
+        .memo-page {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed rgba(0,0,0,0.1);
+        }
+        
+        .page-num {
+            font-size: 12px;
+            color: #a0937d;
+            font-weight: bold;
+            margin-bottom: 5px;
         }
 
         .highlight-devotion {
@@ -495,9 +683,10 @@
                     </div>
                     <span>일기장</span>
                 </div>
-                <div class="app-icon" onclick="showMessage('비밀번호가 필요합니다.')">
-                    <div class="icon-box bg-green-500 text-white">
+                <div class="app-icon" onclick="openApp('messenger-screen')">
+                    <div class="icon-box bg-green-500 text-white relative">
                         <i class="fas fa-comment"></i>
+                        <div class="notification-badge">2</div>
                     </div>
                     <span>메신저</span>
                 </div>
@@ -510,362 +699,224 @@
             </div>
         </div>
 
-        <!-- 3. 뱅킹 앱 화면 -->
-        <div id="bank-screen" class="screen hidden">
+        <!-- 3. 뱅킹 앱 화면 (입출금 내역) -->
+        <div id="bank-screen" class="screen hidden flex flex-col">
             <div class="app-header">
                 <i class="fas fa-chevron-left back-btn" onclick="closeApp()"></i>
-                SH은행
+                SH뱅킹
             </div>
             
             <div class="account-card">
-                <div class="account-name">주거래 우대통장 (영주)</div>
-                <div class="account-number">110-345-882910</div>
-                <div class="account-balance">121,700<span>원</span></div>
+                <div class="account-name">저축예금 (모영주)</div>
+                <div class="account-number">110-345-678901</div>
+                <div class="account-balance">14,200<span>원</span></div>
             </div>
 
             <div class="transaction-list">
-                <div class="list-title">거래 내역 (4월~7월)</div>
-                
-                <div class="transaction-item opacity-80">
-                    <div class="tx-left">
-                        <div class="tx-date">07.06 09:00</div>
-                        <div class="tx-name">공병 반환 (맥주병 20개)</div>
-                    </div>
-                    <div class="tx-right">
-                        <div class="tx-amount deposit">+ 2,600원</div>
-                        <div class="tx-balance">잔액 121,700원</div>
-                    </div>
-                </div>
-
-                <div class="transaction-item">
-                    <div class="tx-left">
-                        <div class="tx-date">07.05 18:20</div>
-                        <div class="tx-name">해피마트(식료품)</div>
-                    </div>
-                    <div class="tx-right">
-                        <div class="tx-amount">- 45,000원</div>
-                        <div class="tx-balance">잔액 119,100원</div>
-                    </div>
-                </div>
-
-                <div class="transaction-item">
-                    <div class="tx-left">
-                        <div class="tx-date">07.03 22:00</div>
-                        <div class="tx-name">동네슈퍼(병맥주)</div>
-                    </div>
-                    <div class="tx-right">
-                        <div class="tx-amount">- 10,000원</div>
-                        <div class="tx-balance">잔액 164,100원</div>
-                    </div>
-                </div>
-
-                <div class="transaction-item">
-                    <div class="tx-left">
-                        <div class="tx-date">07.03 14:00</div>
-                        <div class="tx-name">희망약국(주희특수약)</div>
-                    </div>
-                    <div class="tx-right">
-                        <div class="tx-amount">- 450,000원</div>
-                        <div class="tx-balance">잔액 174,100원</div>
-                    </div>
-                </div>
-
-                <div class="transaction-item">
-                    <div class="tx-left">
-                        <div class="tx-date">07.02 09:30</div>
-                        <div class="tx-name">제일병원(입원치료비)</div>
-                    </div>
-                    <div class="tx-right">
-                        <div class="tx-amount">- 1,950,000원</div>
-                        <div class="tx-balance">잔액 624,100원</div>
-                    </div>
-                </div>
-
-                <div class="transaction-item">
-                    <div class="tx-left">
-                        <div class="tx-date">07.01 11:00</div>
-                        <div class="tx-name">월세및관리비</div>
-                    </div>
-                    <div class="tx-right">
-                        <div class="tx-amount">- 550,000원</div>
-                        <div class="tx-balance">잔액 2,574,100원</div>
-                    </div>
-                </div>
-
-                <div class="transaction-item suspicious-tx">
-                    <div class="tx-left">
-                        <div class="tx-date">07.01 10:00</div>
-                        <div class="tx-name">김연정</div>
-                    </div>
-                    <div class="tx-right">
-                        <div class="tx-amount deposit">+ 3,000,000원</div>
-                        <div class="tx-balance">잔액 3,124,100원</div>
-                    </div>
-                </div>
-
-                <div class="transaction-item opacity-80">
-                    <div class="tx-left">
-                        <div class="tx-date">06.29 11:00</div>
-                        <div class="tx-name">공병 반환 (맥주병 30개)</div>
-                    </div>
-                    <div class="tx-right">
-                        <div class="tx-amount deposit">+ 3,900원</div>
-                        <div class="tx-balance">잔액 124,100원</div>
-                    </div>
-                </div>
-
-                <div class="transaction-item opacity-80">
-                    <div class="tx-left">
-                        <div class="tx-date">06.28 13:00</div>
-                        <div class="tx-name">가스/수도요금</div>
-                    </div>
-                    <div class="tx-right">
-                        <div class="tx-amount">- 50,000원</div>
-                        <div class="tx-balance">잔액 120,200원</div>
-                    </div>
-                </div>
-
-                <div class="transaction-item">
-                    <div class="tx-left">
-                        <div class="tx-date">06.18 21:45</div>
-                        <div class="tx-name">해피마트(주류 등)</div>
-                    </div>
-                    <div class="tx-right">
-                        <div class="tx-amount">- 22,000원</div>
-                        <div class="tx-balance">잔액 170,200원</div>
-                    </div>
-                </div>
-
-                <div class="transaction-item">
-                    <div class="tx-left">
-                        <div class="tx-date">06.10 15:30</div>
-                        <div class="tx-name">희망약국(주희약값)</div>
-                    </div>
-                    <div class="tx-right">
-                        <div class="tx-amount">- 480,000원</div>
-                        <div class="tx-balance">잔액 192,200원</div>
-                    </div>
-                </div>
-
-                <div class="transaction-item">
-                    <div class="tx-left">
-                        <div class="tx-date">06.05 20:00</div>
-                        <div class="tx-name">동네슈퍼(맥주)</div>
-                    </div>
-                    <div class="tx-right">
-                        <div class="tx-amount">- 15,000원</div>
-                        <div class="tx-balance">잔액 672,200원</div>
-                    </div>
-                </div>
-
-                <div class="transaction-item">
-                    <div class="tx-left">
-                        <div class="tx-date">06.02 10:00</div>
-                        <div class="tx-name">제일병원(응급실/치료비)</div>
-                    </div>
-                    <div class="tx-right">
-                        <div class="tx-amount">- 1,800,000원</div>
-                        <div class="tx-balance">잔액 687,200원</div>
-                    </div>
-                </div>
+                <div class="list-title">최근 거래 내역</div>
                 
                 <div class="transaction-item">
                     <div class="tx-left">
-                        <div class="tx-date">06.01 11:00</div>
-                        <div class="tx-name">월세및관리비</div>
-                    </div>
-                    <div class="tx-right">
-                        <div class="tx-amount">- 550,000원</div>
-                        <div class="tx-balance">잔액 2,487,200원</div>
-                    </div>
-                </div>
-
-                <div class="transaction-item suspicious-tx">
-                    <div class="tx-left">
-                        <div class="tx-date">06.01 10:00</div>
-                        <div class="tx-name">김연정</div>
-                    </div>
-                    <div class="tx-right">
-                        <div class="tx-amount deposit">+ 3,000,000원</div>
-                        <div class="tx-balance">잔액 3,037,200원</div>
-                    </div>
-                </div>
-
-                <div class="transaction-item opacity-80">
-                    <div class="tx-left">
-                        <div class="tx-date">05.28 15:00</div>
-                        <div class="tx-name">공병 반환 (맥주병 20개)</div>
-                    </div>
-                    <div class="tx-right">
-                        <div class="tx-amount deposit">+ 2,600원</div>
-                        <div class="tx-balance">잔액 37,200원</div>
-                    </div>
-                </div>
-
-                <div class="transaction-item opacity-80">
-                    <div class="tx-left">
-                        <div class="tx-date">05.25 18:00</div>
-                        <div class="tx-name">해피마트(식료품)</div>
-                    </div>
-                    <div class="tx-right">
-                        <div class="tx-amount">- 80,000원</div>
-                        <div class="tx-balance">잔액 34,600원</div>
-                    </div>
-                </div>
-
-                <div class="transaction-item">
-                    <div class="tx-left">
-                        <div class="tx-date">05.20 22:30</div>
-                        <div class="tx-name">동네슈퍼(병맥주 6병)</div>
-                    </div>
-                    <div class="tx-right">
-                        <div class="tx-amount">- 12,000원</div>
-                        <div class="tx-balance">잔액 114,600원</div>
-                    </div>
-                </div>
-
-                <div class="transaction-item">
-                    <div class="tx-left">
-                        <div class="tx-date">05.12 14:20</div>
-                        <div class="tx-name">희망약국(특수약)</div>
-                    </div>
-                    <div class="tx-right">
-                        <div class="tx-amount">- 550,000원</div>
-                        <div class="tx-balance">잔액 126,600원</div>
-                    </div>
-                </div>
-
-                <div class="transaction-item">
-                    <div class="tx-left">
-                        <div class="tx-date">05.08 21:00</div>
-                        <div class="tx-name">편의점(캔맥주)</div>
+                        <div class="tx-date">07.05</div>
+                        <div class="tx-name">CU(주류)</div>
                     </div>
                     <div class="tx-right">
                         <div class="tx-amount">- 11,000원</div>
-                        <div class="tx-balance">잔액 676,600원</div>
+                        <div class="tx-balance">14,200원</div>
                     </div>
                 </div>
-
                 <div class="transaction-item">
                     <div class="tx-left">
-                        <div class="tx-date">05.05 09:30</div>
-                        <div class="tx-name">제일병원(입원비)</div>
-                    </div>
-                    <div class="tx-right">
-                        <div class="tx-amount">- 2,100,000원</div>
-                        <div class="tx-balance">잔액 687,600원</div>
-                    </div>
-                </div>
-                
-                <div class="transaction-item">
-                    <div class="tx-left">
-                        <div class="tx-date">05.01 11:00</div>
-                        <div class="tx-name">월세및관리비</div>
-                    </div>
-                    <div class="tx-right">
-                        <div class="tx-amount">- 550,000원</div>
-                        <div class="tx-balance">잔액 2,787,600원</div>
-                    </div>
-                </div>
-
-                <div class="transaction-item suspicious-tx">
-                    <div class="tx-left">
-                        <div class="tx-date">05.01 10:00</div>
-                        <div class="tx-name">김연정</div>
-                    </div>
-                    <div class="tx-right">
-                        <div class="tx-amount deposit">+ 3,000,000원</div>
-                        <div class="tx-balance">잔액 3,337,600원</div>
-                    </div>
-                </div>
-
-                <div class="transaction-item opacity-80">
-                    <div class="tx-left">
-                        <div class="tx-date">04.30 14:00</div>
-                        <div class="tx-name">공병 반환 (맥주병 20개)</div>
+                        <div class="tx-date">07.04</div>
+                        <div class="tx-name">고물상(공병보증금)</div>
                     </div>
                     <div class="tx-right">
                         <div class="tx-amount deposit">+ 2,600원</div>
-                        <div class="tx-balance">잔액 337,600원</div>
+                        <div class="tx-balance">25,200원</div>
                     </div>
                 </div>
-
-                <div class="transaction-item opacity-80">
-                    <div class="tx-left">
-                        <div class="tx-date">04.28 17:00</div>
-                        <div class="tx-name">해피마트(식료품)</div>
-                    </div>
-                    <div class="tx-right">
-                        <div class="tx-amount">- 150,000원</div>
-                        <div class="tx-balance">잔액 335,000원</div>
-                    </div>
-                </div>
-
                 <div class="transaction-item">
                     <div class="tx-left">
-                        <div class="tx-date">04.22 19:00</div>
-                        <div class="tx-name">해피마트(맥주)</div>
-                    </div>
-                    <div class="tx-right">
-                        <div class="tx-amount">- 16,000원</div>
-                        <div class="tx-balance">잔액 485,000원</div>
-                    </div>
-                </div>
-
-                <div class="transaction-item">
-                    <div class="tx-left">
-                        <div class="tx-date">04.15 11:30</div>
-                        <div class="tx-name">희망약국(주희약값)</div>
-                    </div>
-                    <div class="tx-right">
-                        <div class="tx-amount">- 450,000원</div>
-                        <div class="tx-balance">잔액 501,000원</div>
-                    </div>
-                </div>
-
-                <div class="transaction-item">
-                    <div class="tx-left">
-                        <div class="tx-date">04.05 20:30</div>
-                        <div class="tx-name">동네슈퍼(맥주)</div>
-                    </div>
-                    <div class="tx-right">
-                        <div class="tx-amount">- 11,000원</div>
-                        <div class="tx-balance">잔액 951,000원</div>
-                    </div>
-                </div>
-
-                <div class="transaction-item">
-                    <div class="tx-left">
-                        <div class="tx-date">04.03 10:00</div>
+                        <div class="tx-date">07.02</div>
                         <div class="tx-name">제일병원(치료비)</div>
                     </div>
                     <div class="tx-right">
-                        <div class="tx-amount">- 1,500,000원</div>
-                        <div class="tx-balance">잔액 962,000원</div>
+                        <div class="tx-amount">- 850,000원</div>
+                        <div class="tx-balance">22,600원</div>
                     </div>
                 </div>
-
                 <div class="transaction-item">
                     <div class="tx-left">
-                        <div class="tx-date">04.01 11:00</div>
-                        <div class="tx-name">월세및관리비</div>
+                        <div class="tx-date">07.02</div>
+                        <div class="tx-name">희망약국(약값)</div>
                     </div>
                     <div class="tx-right">
-                        <div class="tx-amount">- 550,000원</div>
-                        <div class="tx-balance">잔액 2,462,000원</div>
+                        <div class="tx-amount">- 320,000원</div>
+                        <div class="tx-balance">872,600원</div>
                     </div>
                 </div>
-
+                <div class="transaction-item">
+                    <div class="tx-left">
+                        <div class="tx-date">07.01</div>
+                        <div class="tx-name">평창빌라 월세</div>
+                    </div>
+                    <div class="tx-right">
+                        <div class="tx-amount">- 500,000원</div>
+                        <div class="tx-balance">1,192,600원</div>
+                    </div>
+                </div>
                 <div class="transaction-item suspicious-tx">
                     <div class="tx-left">
-                        <div class="tx-date">04.01 10:00</div>
+                        <div class="tx-date">07.01</div>
                         <div class="tx-name">김연정</div>
                     </div>
                     <div class="tx-right">
                         <div class="tx-amount deposit">+ 3,000,000원</div>
-                        <div class="tx-balance">잔액 3,012,000원</div>
+                        <div class="tx-balance">1,692,600원</div>
                     </div>
                 </div>
+                <div class="transaction-item">
+                    <div class="tx-left">
+                        <div class="tx-date">06.15</div>
+                        <div class="tx-name">GS25(주류)</div>
+                    </div>
+                    <div class="tx-right">
+                        <div class="tx-amount">- 15,000원</div>
+                        <div class="tx-balance">18,300원</div>
+                    </div>
+                </div>
+                <div class="transaction-item">
+                    <div class="tx-left">
+                        <div class="tx-date">06.07</div>
+                        <div class="tx-name">고물상(공병보증금)</div>
+                    </div>
+                    <div class="tx-right">
+                        <div class="tx-amount deposit">+ 1,800원</div>
+                        <div class="tx-balance">33,300원</div>
+                    </div>
+                </div>
+                <div class="transaction-item suspicious-tx">
+                    <div class="tx-left">
+                        <div class="tx-date">06.01</div>
+                        <div class="tx-name">김연정</div>
+                    </div>
+                    <div class="tx-right">
+                        <div class="tx-amount deposit">+ 3,000,000원</div>
+                        <div class="tx-balance">1,531,500원</div>
+                    </div>
+                </div>
+                <div class="transaction-item suspicious-tx">
+                    <div class="tx-left">
+                        <div class="tx-date">05.01</div>
+                        <div class="tx-name">김연정</div>
+                    </div>
+                    <div class="tx-right">
+                        <div class="tx-amount deposit">+ 3,000,000원</div>
+                        <div class="tx-balance">1,492,000원</div>
+                    </div>
+                </div>
+                <div class="transaction-item suspicious-tx">
+                    <div class="tx-left">
+                        <div class="tx-date">04.01</div>
+                        <div class="tx-name">김연정</div>
+                    </div>
+                    <div class="tx-right">
+                        <div class="tx-amount deposit">+ 3,000,000원</div>
+                        <div class="tx-balance">1,610,200원</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3-1. 메신저 앱 화면 (대화 목록) -->
+        <div id="messenger-screen" class="screen hidden">
+            <div class="chat-list-header">
+                <i class="fas fa-chevron-left back-btn" onclick="closeApp()"></i>
+                채팅
+            </div>
+            
+            <ul class="chat-list">
+                <li class="chat-room" onclick="openChat('chat-kim')">
+                    <div class="profile-pic kim"><i class="fas fa-user"></i></div>
+                    <div class="chat-info">
+                        <div class="chat-name">301호 아가씨 (김연정)</div>
+                        <div class="chat-preview">그럼요! 지금 바로 듬뿍 덜어서 먹일게요...</div>
+                    </div>
+                    <div class="chat-time-list">오늘</div>
+                </li>
+                <li class="chat-room" onclick="openChat('chat-yoon')">
+                    <div class="profile-pic yoon"><i class="fas fa-building"></i></div>
+                    <div class="chat-info">
+                        <div class="chat-name">사모님 (윤세린)</div>
+                        <div class="chat-preview">주의만 좀 부탁드릴게요. 수고하세요.</div>
+                    </div>
+                    <div class="chat-time-list">어제</div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- 3-2. 메신저 앱 화면 (윤세린 채팅방) -->
+        <div id="chat-yoon" class="screen hidden chat-room-screen">
+            <div class="chat-room-header">
+                <i class="fas fa-chevron-left back-btn" onclick="openApp('messenger-screen')"></i>
+                사모님 (윤세린)
+            </div>
+            <div class="chat-messages">
+                <div class="msg-bubble msg-received">
+                    302호 모영주 씨, 이번 달 평창빌라 공동 관리비 고지서 우편함에 넣어두었습니다. 확인 부탁드립니다.
+                    <div class="msg-time">어제 14:30</div>
+                </div>
+                <div class="msg-bubble msg-sent">
+                    사모님, 방금 확인했습니다! 혹시 관리비 내일 오전에 입금해 드려도 괜찮을까요? 요즘 주희 병원 통원 치료 때문에 매일 정신이 없어서 은행 갈 시간이 빠듯해서요 ㅠㅠ
+                    <div class="msg-time">어제 14:45</div>
+                </div>
+                <div class="msg-bubble msg-received">
+                    네, 내일 오전까지 입금해 주시면 됩니다.<br>
+                    참, 주희는 좀 어떤가요? 밤에 가끔 2층까지 소리가 들리던데.
+                    <div class="msg-time">어제 15:10</div>
+                </div>
+                <div class="msg-bubble msg-sent">
+                    죄송해요 사모님... 주희가 밤에 좀 앓아서요. 앞으로는 시끄럽지 않게 조심하겠습니다! 신경 쓰이게 해 드려 죄송합니다.
+                    <div class="msg-time">어제 15:15</div>
+                </div>
+                <div class="msg-bubble msg-received">
+                    주의만 좀 부탁드릴게요. 수고하세요.
+                    <div class="msg-time">어제 15:20</div>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" class="chat-input" placeholder="메시지를 입력하세요..." readonly>
+                <i class="fas fa-paper-plane send-btn"></i>
+            </div>
+        </div>
+
+        <!-- 3-3. 메신저 앱 화면 (김연정 채팅방) -->
+        <div id="chat-kim" class="screen hidden chat-room-screen">
+            <div class="chat-room-header">
+                <i class="fas fa-chevron-left back-btn" onclick="openApp('messenger-screen')"></i>
+                301호 아가씨 (김연정)
+            </div>
+            <div class="chat-messages">
+                <div class="msg-bubble msg-received">
+                    언니, 오늘 주방 앞 밀폐용기에 주희 먹일 반찬 새로 뒀어요. 주희가 요즘 통 입맛이 없는 것 같아서 영양분 안 빠지게 특별히 신경 썼어요~
+                    <div class="msg-time">오늘 09:15</div>
+                </div>
+                <div class="msg-bubble msg-sent">
+                    아가씨 매번 이렇게 받기만 해서 어떡해요 ㅠㅠ 너무 고마워요. 안 그래도 주희가 아가씨가 해준 반찬은 맵지 않아서 참 잘 먹어요.
+                    <div class="msg-time">오늘 09:20</div>
+                </div>
+                <div class="msg-bubble msg-received">
+                    주희는 제 친동생 같아서 그래요, 언니. 절대 부담 갖지 마요! 영양분 흡수되게 남기지 말고 싹싹 다 먹여주셔야 해요! ^^
+                    <div class="msg-time">오늘 09:25</div>
+                </div>
+                <div class="msg-bubble msg-sent">
+                    그럼요! 지금 바로 듬뿍 덜어서 먹일게요. 늘 은혜 잊지 않을게요 아가씨.
+                    <div class="msg-time">오늘 09:30</div>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" class="chat-input" placeholder="메시지를 입력하세요..." readonly>
+                <i class="fas fa-paper-plane send-btn"></i>
             </div>
         </div>
 
@@ -879,24 +930,39 @@
             <div class="memo-content">
                 <div class="memo-date">2026년 6월 15일 월요일</div>
                 <div class="memo-text">
-                    오늘도 주희와 이웃들에게 <span class="highlight-devotion">연정 아가씨가 주신 '특별한 영양제'</span>를 먹였다.
-                    
-                    다들 입맛이 도는지 맛있게 먹어주어 다행이다. 
-                    이 약이 아니었다면, 그리고 매달 보내주시는 그 큰돈이 아니었다면... 
-                    우리 주희는 밀린 병원비를 내지 못해 벌써 큰일이 났을지도 모른다.
-                    
-                    내 통장에 들어오는 300만 원. 그것은 단순한 돈이 아니라 우리 모녀의 생명줄이다.
-                    오늘도 약값에, 병원비에, 월세에... 돈이 썰물처럼 빠져나갔지만 
-                    그래도 연정 아가씨 덕분에 우리 딸이 하루를 더 숨 쉴 수 있다.
+                    <div class="memo-page">
+                        <div class="page-num">[Page 1]</div>
+                        드디어 그 지옥 같은 집에서 벗어났다. 주희가 더 이상 그 인간의 발소리에 덜덜 떨지 않아도 된다는 것만으로도 숨이 트인다. 한부모 가정 지원으로 이 좋은 평창빌라에 들어오게 되다니, 우리 모녀에게도 드디어 볕이 드는 걸까. 주희야, 엄마가 무슨 일이 있어도 넌 지킬게. 우리 둘이서 행복하게 살자.
+                    </div>
 
-                    어제부터 이웃집 박씨 할아버지와 주희의 기침이 조금 심해진 것 같지만, 
-                    아가씨가 <span class="highlight-devotion">'몸이 낫기 위한 명현현상'</span>이라고 하셨으니 곧 좋아질 거라 믿는다.
+                    <div class="memo-page">
+                        <div class="page-num">[Page 2]</div>
+                        주희가 또 발작을 일으켜서 종일 병원에 다녀왔다. 몸이 뻣뻣하게 굳고 입에 거품을 무는 아이를 안고 오갈 때마다 내 심장이 갈기갈기 찢어지는 것 같다. 
+                        
+                        다행히 <span class="highlight-devotion">301호 아가씨가 천사처럼 우릴 도와준다.</span> 주희 먹이라며 몸에 좋은 특별 영양식까지 매번 챙겨주고, 이웃들에게 반찬을 전해달라는 심부름의 대가로 큰 수고비까지 챙겨주신다. 따로 일을 안 해도 아가씨 덕분에 주희 병원비 걱정을 덜 수 있다니, 세상에 이렇게 고마운 사람이 또 있을까.
+                    </div>
 
-                    연정 아가씨는 천사다. 우리를 구원해주신 은인.
-                    <span class="highlight-devotion">이 은혜, 뼈가 부서지도록 일해서라도... 
-                    아니, 내 목숨이 다하는 날까지 아가씨를 모시며 기필코 갚을 것이다.</span>
+                    <div class="memo-page">
+                        <div class="page-num">[Page 3]</div>
+                        이 빌라 사람들은 참 묘하다. 202호 사모님과 의원님은 너무 높으신 분들이라 마주칠 때마다 괜히 주눅이 든다. 그래도 301호 아가씨가 부탁한 반찬 배달 심부름을 핑계로 인사를 나누면 다들 좋게 받아주신다. 
+                        
+                        특히 201호 총각은 무뚝뚝해 보여도 우리 주희가 쓰러졌을 때 다정하게 챙겨주는 참 좋은 사람이다. 우리 생명의 은인인 301호 아가씨를 위해서라도 심부름만큼은 매일 정성껏 해야겠다.
+                    </div>
+
+                    <div class="memo-page">
+                        <div class="page-num">[Page 4]</div>
+                        요새 부쩍 피곤하다. 종일 주희를 돌보며 병원을 오가고 301호 아가씨 심부름만 간간이 할 뿐인데도, 며칠 전부터 <span style="color: #c0392b; font-weight: bold;">귀에서 자꾸 '삐-' 하는 기계음 같은 이명이 들린다.</span> 오늘 아침엔 설거지를 하다가 갑자기 손끝이 덜덜 떨려서 그릇을 깰 뻔했다. 
+                        
+                        애 아빠한테서 도망치느라 너무 긴장하고 살아서 몸이 축난 모양이다. 아프면 안 되는데. 내가 쓰러지면 우리 주희는 누가 돌보나. 정신 똑바로 차리자.
+                    </div>
+
+                    <div class="memo-page" style="border-bottom: none;">
+                        <div class="page-num">[Page 5]</div>
+                        또 악몽을 꿨다. 그 인간이 여기까지 쫓아와 문을 부수고 들어와서 주희를 때리는 꿈. 식은땀을 비 오듯 흘리며 깼는데, 고요한 방 안에 내 귀에서 울리는 기괴한 이명 소리만 맴돈다. 주희는 새근새근 잘 자고 있다. 
+                        
+                        불안해하지 말자. 301호 아가씨가 챙겨주는 영양식 꼬박꼬박 먹이고 병원 치료 잘 받으면 우리 주희도 금방 나을 거야. 여긴 튼튼하고 안전한 곳이야. 내 딸은 내가 지켜. 무슨 일이 있어도.
+                    </div>
                     
-                    <div class="scribble mt-4">감사합니다 아가씨... 평생 충성하며 은혜를 갚겠습니다...</div>
                 </div>
             </div>
         </div>
@@ -943,14 +1009,34 @@
 
         // 앱 열기/닫기 로직
         function openApp(screenId) {
-            document.getElementById('home-screen').classList.remove('active');
-            document.getElementById('home-screen').classList.add('hidden');
-            
             const app = document.getElementById(screenId);
+            
+            // 앱(화면) 요소를 찾지 못한 경우 에러 방지
+            if (!app) {
+                console.error("해당 앱 화면을 찾을 수 없습니다: " + screenId);
+                return;
+            }
+
+            // 모든 화면 닫기 (홈 화면 포함)
+            document.querySelectorAll('.screen').forEach(el => {
+                el.classList.remove('active');
+                el.classList.add('hidden');
+            });
+            
             app.classList.remove('hidden');
             // 리플로우 강제하여 트랜지션 적용
             void app.offsetWidth;
             app.classList.add('active');
+        }
+
+        function openChat(chatId) {
+            document.getElementById('messenger-screen').classList.remove('active');
+            document.getElementById('messenger-screen').classList.add('hidden');
+            
+            const chatRoom = document.getElementById(chatId);
+            chatRoom.classList.remove('hidden');
+            void chatRoom.offsetWidth;
+            chatRoom.classList.add('active');
         }
 
         function openGallery() {
