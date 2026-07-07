@@ -406,6 +406,40 @@
         #message-modal.show {
             opacity: 1;
         }
+
+        /* 갤러리 앱 (점프 스케어) */
+        #gallery-screen {
+            background-color: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999; /* 다른 모든 화면보다 위에 표시 */
+            cursor: pointer;
+        }
+
+        #jumpscare-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none; /* 처음엔 숨김 */
+        }
+        
+        /* 기괴한 깜빡임 효과 */
+        @keyframes flicker {
+            0% { opacity: 1; filter: brightness(1); transform: scale(1); }
+            5% { opacity: 0.8; filter: brightness(1.5) contrast(2); transform: scale(1.05); }
+            10% { opacity: 1; filter: invert(0.2); transform: scale(1); }
+            15% { opacity: 0.9; filter: hue-rotate(90deg); transform: scale(1.1); }
+            20% { opacity: 1; filter: grayscale(1); transform: scale(1); }
+            25% { opacity: 0.7; filter: sepia(1) hue-rotate(-50deg); transform: scale(1.02); }
+            30% { opacity: 1; filter: brightness(0.5); transform: scale(1); }
+            100% { opacity: 1; filter: brightness(1.2) contrast(1.2); transform: scale(1.1); }
+        }
+
+        .scare-active #jumpscare-img {
+            display: block;
+            animation: flicker 0.5s infinite alternate;
+        }
     </style>
 </head>
 <body>
@@ -467,7 +501,7 @@
                     </div>
                     <span>메신저</span>
                 </div>
-                <div class="app-icon" onclick="showMessage('갤러리가 잠겨있습니다.')">
+                <div class="app-icon" onclick="openGallery()">
                     <div class="icon-box bg-purple-500 text-white">
                         <i class="fas fa-image"></i>
                     </div>
@@ -486,12 +520,23 @@
             <div class="account-card">
                 <div class="account-name">주거래 우대통장 (영주)</div>
                 <div class="account-number">110-345-882910</div>
-                <div class="account-balance">107,000<span>원</span></div>
+                <div class="account-balance">121,700<span>원</span></div>
             </div>
 
             <div class="transaction-list">
                 <div class="list-title">거래 내역 (4월~7월)</div>
                 
+                <div class="transaction-item opacity-80">
+                    <div class="tx-left">
+                        <div class="tx-date">07.06 09:00</div>
+                        <div class="tx-name">공병 반환 (맥주병 20개)</div>
+                    </div>
+                    <div class="tx-right">
+                        <div class="tx-amount deposit">+ 2,600원</div>
+                        <div class="tx-balance">잔액 121,700원</div>
+                    </div>
+                </div>
+
                 <div class="transaction-item">
                     <div class="tx-left">
                         <div class="tx-date">07.05 18:20</div>
@@ -499,7 +544,18 @@
                     </div>
                     <div class="tx-right">
                         <div class="tx-amount">- 45,000원</div>
-                        <div class="tx-balance">잔액 107,000원</div>
+                        <div class="tx-balance">잔액 119,100원</div>
+                    </div>
+                </div>
+
+                <div class="transaction-item">
+                    <div class="tx-left">
+                        <div class="tx-date">07.03 22:00</div>
+                        <div class="tx-name">동네슈퍼(병맥주)</div>
+                    </div>
+                    <div class="tx-right">
+                        <div class="tx-amount">- 10,000원</div>
+                        <div class="tx-balance">잔액 164,100원</div>
                     </div>
                 </div>
 
@@ -510,7 +566,7 @@
                     </div>
                     <div class="tx-right">
                         <div class="tx-amount">- 450,000원</div>
-                        <div class="tx-balance">잔액 152,000원</div>
+                        <div class="tx-balance">잔액 174,100원</div>
                     </div>
                 </div>
 
@@ -521,7 +577,7 @@
                     </div>
                     <div class="tx-right">
                         <div class="tx-amount">- 1,950,000원</div>
-                        <div class="tx-balance">잔액 602,000원</div>
+                        <div class="tx-balance">잔액 624,100원</div>
                     </div>
                 </div>
 
@@ -532,11 +588,10 @@
                     </div>
                     <div class="tx-right">
                         <div class="tx-amount">- 550,000원</div>
-                        <div class="tx-balance">잔액 2,552,000원</div>
+                        <div class="tx-balance">잔액 2,574,100원</div>
                     </div>
                 </div>
 
-                <!-- 단서: 매월 300만원 입금 내역 (기괴하게 강조) -->
                 <div class="transaction-item suspicious-tx">
                     <div class="tx-left">
                         <div class="tx-date">07.01 10:00</div>
@@ -544,11 +599,21 @@
                     </div>
                     <div class="tx-right">
                         <div class="tx-amount deposit">+ 3,000,000원</div>
-                        <div class="tx-balance">잔액 3,102,000원</div>
+                        <div class="tx-balance">잔액 3,124,100원</div>
                     </div>
                 </div>
 
-                <!-- 잔고 바닥 상태 보여주기 -->
+                <div class="transaction-item opacity-80">
+                    <div class="tx-left">
+                        <div class="tx-date">06.29 11:00</div>
+                        <div class="tx-name">공병 반환 (맥주병 30개)</div>
+                    </div>
+                    <div class="tx-right">
+                        <div class="tx-amount deposit">+ 3,900원</div>
+                        <div class="tx-balance">잔액 124,100원</div>
+                    </div>
+                </div>
+
                 <div class="transaction-item opacity-80">
                     <div class="tx-left">
                         <div class="tx-date">06.28 13:00</div>
@@ -556,7 +621,18 @@
                     </div>
                     <div class="tx-right">
                         <div class="tx-amount">- 50,000원</div>
-                        <div class="tx-balance">잔액 102,000원</div>
+                        <div class="tx-balance">잔액 120,200원</div>
+                    </div>
+                </div>
+
+                <div class="transaction-item">
+                    <div class="tx-left">
+                        <div class="tx-date">06.18 21:45</div>
+                        <div class="tx-name">해피마트(주류 등)</div>
+                    </div>
+                    <div class="tx-right">
+                        <div class="tx-amount">- 22,000원</div>
+                        <div class="tx-balance">잔액 170,200원</div>
                     </div>
                 </div>
 
@@ -567,7 +643,18 @@
                     </div>
                     <div class="tx-right">
                         <div class="tx-amount">- 480,000원</div>
-                        <div class="tx-balance">잔액 152,000원</div>
+                        <div class="tx-balance">잔액 192,200원</div>
+                    </div>
+                </div>
+
+                <div class="transaction-item">
+                    <div class="tx-left">
+                        <div class="tx-date">06.05 20:00</div>
+                        <div class="tx-name">동네슈퍼(맥주)</div>
+                    </div>
+                    <div class="tx-right">
+                        <div class="tx-amount">- 15,000원</div>
+                        <div class="tx-balance">잔액 672,200원</div>
                     </div>
                 </div>
 
@@ -578,7 +665,7 @@
                     </div>
                     <div class="tx-right">
                         <div class="tx-amount">- 1,800,000원</div>
-                        <div class="tx-balance">잔액 632,000원</div>
+                        <div class="tx-balance">잔액 687,200원</div>
                     </div>
                 </div>
                 
@@ -589,7 +676,7 @@
                     </div>
                     <div class="tx-right">
                         <div class="tx-amount">- 550,000원</div>
-                        <div class="tx-balance">잔액 2,432,000원</div>
+                        <div class="tx-balance">잔액 2,487,200원</div>
                     </div>
                 </div>
 
@@ -600,7 +687,18 @@
                     </div>
                     <div class="tx-right">
                         <div class="tx-amount deposit">+ 3,000,000원</div>
-                        <div class="tx-balance">잔액 2,982,000원</div>
+                        <div class="tx-balance">잔액 3,037,200원</div>
+                    </div>
+                </div>
+
+                <div class="transaction-item opacity-80">
+                    <div class="tx-left">
+                        <div class="tx-date">05.28 15:00</div>
+                        <div class="tx-name">공병 반환 (맥주병 20개)</div>
+                    </div>
+                    <div class="tx-right">
+                        <div class="tx-amount deposit">+ 2,600원</div>
+                        <div class="tx-balance">잔액 37,200원</div>
                     </div>
                 </div>
 
@@ -611,7 +709,18 @@
                     </div>
                     <div class="tx-right">
                         <div class="tx-amount">- 80,000원</div>
-                        <div class="tx-balance">잔액 - 18,000원</div>
+                        <div class="tx-balance">잔액 34,600원</div>
+                    </div>
+                </div>
+
+                <div class="transaction-item">
+                    <div class="tx-left">
+                        <div class="tx-date">05.20 22:30</div>
+                        <div class="tx-name">동네슈퍼(병맥주 6병)</div>
+                    </div>
+                    <div class="tx-right">
+                        <div class="tx-amount">- 12,000원</div>
+                        <div class="tx-balance">잔액 114,600원</div>
                     </div>
                 </div>
 
@@ -622,7 +731,18 @@
                     </div>
                     <div class="tx-right">
                         <div class="tx-amount">- 550,000원</div>
-                        <div class="tx-balance">잔액 62,000원</div>
+                        <div class="tx-balance">잔액 126,600원</div>
+                    </div>
+                </div>
+
+                <div class="transaction-item">
+                    <div class="tx-left">
+                        <div class="tx-date">05.08 21:00</div>
+                        <div class="tx-name">편의점(캔맥주)</div>
+                    </div>
+                    <div class="tx-right">
+                        <div class="tx-amount">- 11,000원</div>
+                        <div class="tx-balance">잔액 676,600원</div>
                     </div>
                 </div>
 
@@ -633,7 +753,7 @@
                     </div>
                     <div class="tx-right">
                         <div class="tx-amount">- 2,100,000원</div>
-                        <div class="tx-balance">잔액 612,000원</div>
+                        <div class="tx-balance">잔액 687,600원</div>
                     </div>
                 </div>
                 
@@ -644,7 +764,7 @@
                     </div>
                     <div class="tx-right">
                         <div class="tx-amount">- 550,000원</div>
-                        <div class="tx-balance">잔액 2,712,000원</div>
+                        <div class="tx-balance">잔액 2,787,600원</div>
                     </div>
                 </div>
 
@@ -655,7 +775,18 @@
                     </div>
                     <div class="tx-right">
                         <div class="tx-amount deposit">+ 3,000,000원</div>
-                        <div class="tx-balance">잔액 3,262,000원</div>
+                        <div class="tx-balance">잔액 3,337,600원</div>
+                    </div>
+                </div>
+
+                <div class="transaction-item opacity-80">
+                    <div class="tx-left">
+                        <div class="tx-date">04.30 14:00</div>
+                        <div class="tx-name">공병 반환 (맥주병 20개)</div>
+                    </div>
+                    <div class="tx-right">
+                        <div class="tx-amount deposit">+ 2,600원</div>
+                        <div class="tx-balance">잔액 337,600원</div>
                     </div>
                 </div>
 
@@ -666,7 +797,18 @@
                     </div>
                     <div class="tx-right">
                         <div class="tx-amount">- 150,000원</div>
-                        <div class="tx-balance">잔액 262,000원</div>
+                        <div class="tx-balance">잔액 335,000원</div>
+                    </div>
+                </div>
+
+                <div class="transaction-item">
+                    <div class="tx-left">
+                        <div class="tx-date">04.22 19:00</div>
+                        <div class="tx-name">해피마트(맥주)</div>
+                    </div>
+                    <div class="tx-right">
+                        <div class="tx-amount">- 16,000원</div>
+                        <div class="tx-balance">잔액 485,000원</div>
                     </div>
                 </div>
 
@@ -677,7 +819,18 @@
                     </div>
                     <div class="tx-right">
                         <div class="tx-amount">- 450,000원</div>
-                        <div class="tx-balance">잔액 412,000원</div>
+                        <div class="tx-balance">잔액 501,000원</div>
+                    </div>
+                </div>
+
+                <div class="transaction-item">
+                    <div class="tx-left">
+                        <div class="tx-date">04.05 20:30</div>
+                        <div class="tx-name">동네슈퍼(맥주)</div>
+                    </div>
+                    <div class="tx-right">
+                        <div class="tx-amount">- 11,000원</div>
+                        <div class="tx-balance">잔액 951,000원</div>
                     </div>
                 </div>
 
@@ -688,7 +841,7 @@
                     </div>
                     <div class="tx-right">
                         <div class="tx-amount">- 1,500,000원</div>
-                        <div class="tx-balance">잔액 862,000원</div>
+                        <div class="tx-balance">잔액 962,000원</div>
                     </div>
                 </div>
 
@@ -699,7 +852,7 @@
                     </div>
                     <div class="tx-right">
                         <div class="tx-amount">- 550,000원</div>
-                        <div class="tx-balance">잔액 2,362,000원</div>
+                        <div class="tx-balance">잔액 2,462,000원</div>
                     </div>
                 </div>
 
@@ -710,7 +863,7 @@
                     </div>
                     <div class="tx-right">
                         <div class="tx-amount deposit">+ 3,000,000원</div>
-                        <div class="tx-balance">잔액 2,912,000원</div>
+                        <div class="tx-balance">잔액 3,012,000원</div>
                     </div>
                 </div>
             </div>
@@ -746,6 +899,15 @@
                     <div class="scribble mt-4">감사합니다 아가씨... 평생 충성하며 은혜를 갚겠습니다...</div>
                 </div>
             </div>
+        </div>
+
+        <!-- 5. 갤러리 앱 화면 (점프 스케어) -->
+        <div id="gallery-screen" class="screen hidden" onclick="closeApp()">
+            <!-- 사용자 제공 이미지 적용 -->
+            <img id="jumpscare-img" src="11d6f104-2207-49b2-b26d-21341738851d.jfif" alt="Scary Image">
+            
+            <!-- 기괴한 효과음 (짧고 굵은 귀신 비명 소리로 변경) -->
+            <audio id="jumpscare-audio" src="https://assets.mixkit.co/active_storage/sfx/2686/2686-preview.mp3" preload="auto"></audio>
         </div>
         
         <!-- 커스텀 메시지 모달 -->
@@ -791,6 +953,36 @@
             app.classList.add('active');
         }
 
+        function openGallery() {
+            const galleryScreen = document.getElementById('gallery-screen');
+            const audio = document.getElementById('jumpscare-audio');
+            
+            // 다른 화면 숨기기
+            document.querySelectorAll('.screen').forEach(el => {
+                el.classList.remove('active');
+                el.classList.add('hidden');
+            });
+
+            // 갤러리 화면 보이기 및 효과 적용
+            galleryScreen.classList.remove('hidden');
+            void galleryScreen.offsetWidth; // 리플로우
+            galleryScreen.classList.add('active');
+            galleryScreen.classList.add('scare-active'); // 깜빡임 애니메이션 시작
+            
+            // 효과음 재생 (볼륨 최대)
+            audio.volume = 1.0;
+            audio.currentTime = 0; // 처음부터 재생
+            audio.play().catch(error => {
+                console.log("Audio play failed, likely due to browser autoplay policy.", error);
+            });
+            
+            // 기괴함을 더하기 위해 화면 자체에 진동 효과 추가
+            document.querySelector('.phone-container').style.animation = 'flicker 0.2s infinite';
+            setTimeout(() => {
+                 document.querySelector('.phone-container').style.animation = '';
+            }, 1000);
+        }
+
         function closeApp() {
             document.querySelectorAll('.screen').forEach(el => {
                 if(el.id !== 'lock-screen' && el.id !== 'home-screen') {
@@ -798,6 +990,14 @@
                     el.classList.add('hidden');
                 }
             });
+            
+            // 갤러리 효과 초기화
+            const galleryScreen = document.getElementById('gallery-screen');
+            galleryScreen.classList.remove('scare-active');
+            const audio = document.getElementById('jumpscare-audio');
+            audio.pause();
+            audio.currentTime = 0;
+            document.querySelector('.phone-container').style.animation = '';
             
             const home = document.getElementById('home-screen');
             home.classList.remove('hidden');
